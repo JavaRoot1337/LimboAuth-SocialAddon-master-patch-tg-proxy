@@ -1,2 +1,1 @@
-# LimboAuth-SocialAddon-master-patch-tg-proxy
-telegram proxy add
+просто доп. к сош адон лимбо с добавлением проксирования
