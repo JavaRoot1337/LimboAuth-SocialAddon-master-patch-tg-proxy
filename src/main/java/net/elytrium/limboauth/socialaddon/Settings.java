@@ -226,31 +226,31 @@ public class Settings extends YamlConfig {
       public String LINK_CMD_USAGE = "{PRFX} Send '!account link {NICKNAME}' to our Social Bot{NL} VK: vk.com/123{NL} DS: Bot#0000{NL} TG: @bot";
       @Placeholders({"{NICKNAME}"})
       public String LINK_WRONG_CODE = "{PRFX} Wrong code, run '!account link {NICKNAME}' again";
-      public String LINK_SUCCESS_GAME = "{PRFX} Social was successfully linked";
-      public String LINK_SUCCESS = "✅ Social was successfully linked{NL}Use '!keyboard' to show keyboard";
+      public String LINK_SUCCESS_GAME = "{PRFX} Social was linked";
+      public String LINK_SUCCESS = "Social was linked{NL}Use '!keyboard' to show keyboard";
       public String LINK_ALREADY = "Account is already linked";
       public String LINK_SOCIAL_REGISTER_CMD_USAGE = "You didn't specify a nickname. Enter '!account register <nickname>'";
       public String LINK_SOCIAL_CMD_USAGE = "You didn't specify a nickname. Enter '!account link <nickname>'";
       public String LINK_UNKNOWN_ACCOUNT = "There is no account with this nickname";
       @Placeholders({"{CODE}"})
-      public String LINK_CODE = "🔑 Enter '/addsocial {CODE}' in game to complete account linking";
+      public String LINK_CODE = "Enter '/addsocial {CODE}' in game to complete account linking";
       public String LINK_WRONG_PASSWORD = "Wrong password";
       public String REGISTER_INCORRECT_NICKNAME = "There is no account with this nickname";
       public String REGISTER_TAKEN_NICKNAME = "This nickname is already taken";
       public String REGISTER_PREMIUM_NICKNAME = "This nickname belongs to a premium player";
       public String REGISTER_LIMIT = "You've tried to registered numerous times!";
       @Placeholders({"{PASSWORD}"})
-      public String REGISTER_SUCCESS = "✅ Account was successfully registered{NL}Your password: {PASSWORD}{NL}Use '!keyboard' to show keyboard";
+      public String REGISTER_SUCCESS = "Account was registered{NL}Your password: {PASSWORD}{NL}Use '!keyboard' to show keyboard";
 
       public String FORCE_UNLINK_CMD_USAGE = "{PRFX} Usage: /forcesocialunregister <username>";
 
-      public String NOTIFY_LEAVE = "➖ You've left the server";
+      public String NOTIFY_LEAVE = "- You've left the server";
       @Placeholders({"{IP}", "{LOCATION}"})
-      public String NOTIFY_JOIN = "➕ You've joined the server {NL}🌐 IP: {IP} {LOCATION}{NL}You can block your account if that is not you";
+      public String NOTIFY_JOIN = "+ You've joined the server {NL}IP: {IP} {LOCATION}{NL}You can block your account if that is not you";
 
       public String NOTIFY_ASK_KICK_MESSAGE = "{PRFX} You were kicked by the Social";
       @Placeholders({"{IP}", "{LOCATION}"})
-      public String NOTIFY_ASK_VALIDATE = "❔ Someone tries to join the server.{NL}🌐 IP: {IP} {LOCATION}{NL}Is it you?";
+      public String NOTIFY_ASK_VALIDATE = "Someone tries to join the server.{NL}IP: {IP} {LOCATION}{NL}Is it you?";
       public String NOTIFY_ASK_VALIDATE_GAME = "{PRFX} You have 2FA enabled, check your social and validate your login!";
       public String NOTIFY_ASK_YES = "It's me";
       public String NOTIFY_ASK_NO = "It's not me";
@@ -260,9 +260,9 @@ public class Settings extends YamlConfig {
       public String BLOCK_TOGGLE_BTN = "Toggle block";
       public String BLOCK_KICK_MESSAGE = "{PRFX} Your account was blocked by the Social";
       @Placeholders({"{NICKNAME}"})
-      public String BLOCK_SUCCESS = "Account {NICKNAME} was successfully blocked";
+      public String BLOCK_SUCCESS = "Account {NICKNAME} was blocked";
       @Placeholders({"{NICKNAME}"})
-      public String UNBLOCK_SUCCESS = "Account {NICKNAME} was successfully unblocked";
+      public String UNBLOCK_SUCCESS = "Account {NICKNAME} was unblocked";
 
       @Placeholders({"{NICKNAME}"})
       public String TOTP_ENABLE_SUCCESS = "Account {NICKNAME} now uses 2FA";
@@ -276,7 +276,7 @@ public class Settings extends YamlConfig {
 
       public String KICK_IS_OFFLINE = "Cannot kick player - player is offline";
       @Placeholders("{NICKNAME}")
-      public String KICK_SUCCESS = "Player {NICKNAME} was successfully kicked";
+      public String KICK_SUCCESS = "Player {NICKNAME} was kicked";
       public String KICK_GAME_MESSAGE = "{PRFX} You were kicked by the Social";
 
       public String RESTORE_BTN = "Restore";
@@ -287,7 +287,7 @@ public class Settings extends YamlConfig {
 
       public String INFO_BTN = "Info";
       @Placeholders({"{NICKNAME}", "{SERVER}", "{IP}", "{LOCATION}", "{NOTIFY_STATUS}", "{BLOCK_STATUS}", "{TOTP_STATUS}"})
-      public String INFO_MSG = "👤 IGN: {NICKNAME}{NL}🌍 Current status: {SERVER}{NL}🌐 IP: {IP} {LOCATION}{NL}⏰ Notifications: {NOTIFY_STATUS}{NL}❌ Blocked: {BLOCK_STATUS}{NL}🔑 2FA: {TOTP_STATUS}";
+      public String INFO_MSG = "IGN: {NICKNAME}{NL}Current status: {SERVER}{NL}IP: {IP} {LOCATION}{NL}Notifications: {NOTIFY_STATUS}{NL}Blocked: {BLOCK_STATUS}{NL}2FA: {TOTP_STATUS}";
       public String STATUS_OFFLINE = "OFFLINE";
       public String NOTIFY_ENABLED = "Enabled";
       public String NOTIFY_DISABLED = "Disabled";
