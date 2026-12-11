@@ -25,8 +25,12 @@ import net.elytrium.limboauth.socialaddon.social.AbstractSocial;
 import net.elytrium.limboauth.socialaddon.social.SocialButtonListenerAdapter;
 import net.elytrium.limboauth.socialaddon.social.SocialInitializationException;
 import net.elytrium.limboauth.socialaddon.social.SocialMessageListenerAdapter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SocialManager {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(SocialManager.class);
 
   private final LinkedList<AbstractSocial> socialList;
   private final LinkedList<SocialMessageListenerAdapter> messageEvents = new LinkedList<>();
@@ -42,7 +46,7 @@ public class SocialManager {
           this.socialList.add(social);
         }
       } catch (SocialInitializationException e) {
-        e.printStackTrace(); // printStackTrace is necessary there
+        LOGGER.error("Failed to create social provider", e);
       }
     }
   }
@@ -59,7 +63,7 @@ public class SocialManager {
       } catch (Exception e) {
         this.broadcastMessage(dbField, id, Settings.IMP.MAIN.STRINGS.SOCIAL_EXCEPTION_CAUGHT);
         if (Settings.IMP.MAIN.DEBUG) {
-          e.printStackTrace(); // printStackTrace is necessary there
+          LOGGER.error("Failed to handle social message event", e);
         }
       }
     });
@@ -73,7 +77,7 @@ public class SocialManager {
       } catch (Exception e) {
         this.broadcastMessage(dbField, id, Settings.IMP.MAIN.STRINGS.SOCIAL_EXCEPTION_CAUGHT);
         if (Settings.IMP.MAIN.DEBUG) {
-          e.printStackTrace(); // printStackTrace is necessary there
+          LOGGER.error("Failed to handle social button event", e);
         }
       }
     }
@@ -96,7 +100,7 @@ public class SocialManager {
       try {
         social.start();
       } catch (SocialInitializationException e) {
-        e.printStackTrace(); // printStackTrace is necessary there
+        LOGGER.error("Failed to start social provider", e);
       }
     }
   }
