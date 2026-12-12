@@ -22,6 +22,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import net.elytrium.limboauth.socialaddon.Settings;
 import net.elytrium.limboauth.socialaddon.model.SocialPlayer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.telegram.telegrambots.bots.DefaultBotOptions;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
@@ -41,6 +43,8 @@ import org.telegram.telegrambots.meta.generics.BotSession;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
 public class TelegramSocial extends AbstractSocial {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(TelegramSocial.class);
 
   private final TelegramBotsApi api;
   private TGBot bot;
@@ -184,10 +188,10 @@ public class TelegramSocial extends AbstractSocial {
         this.sendApiMethod(sendMessage);
       } catch (TelegramApiRequestException e) {
         if (Settings.IMP.MAIN.DEBUG) {
-          e.printStackTrace(); // printStackTrace is necessary there
+          LOGGER.error("Failed to send Telegram API message", e);
         }
       } catch (TelegramApiException e) {
-        e.printStackTrace(); // printStackTrace is necessary there
+        LOGGER.error("Telegram API error", e);
       }
     }
 
