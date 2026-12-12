@@ -41,8 +41,12 @@ import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import net.elytrium.limboauth.socialaddon.Settings;
 import net.elytrium.limboauth.socialaddon.model.SocialPlayer;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class DiscordSocial extends AbstractSocial {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(DiscordSocial.class);
 
   private JDA jda;
   private List<RoleAction> onPlayerAddedRoleActions;
@@ -150,13 +154,13 @@ public class DiscordSocial extends AbstractSocial {
             .submit()
             .exceptionally(e -> {
               if (Settings.IMP.MAIN.DEBUG) {
-                e.printStackTrace(); // printStackTrace is necessary there
+                LOGGER.error("Failed to send Discord private message", e);
               }
               return null;
             }))
         .exceptionally(e -> {
           if (Settings.IMP.MAIN.DEBUG) {
-            e.printStackTrace(); // printStackTrace is necessary there
+            LOGGER.error("Failed to open Discord private channel", e);
           }
           return null;
         });
