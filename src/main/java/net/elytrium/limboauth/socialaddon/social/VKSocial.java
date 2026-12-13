@@ -39,8 +39,11 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 import net.elytrium.limboauth.socialaddon.Settings;
 import net.elytrium.limboauth.socialaddon.model.SocialPlayer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class VKSocial extends AbstractSocial {
+  private static final Logger LOGGER = LoggerFactory.getLogger(VKSocial.class);
   private final VkApiClient vk;
   private GroupActor actor;
   private boolean polling;
@@ -123,7 +126,7 @@ public class VKSocial extends AbstractSocial {
         } catch (LongPollServerKeyExpiredException ignored) {
           // ignored
         } catch (ClientException | ApiException e) {
-          e.printStackTrace(); // printStackTrace is necessary there
+          LOGGER.error("VK long poll request failed", e);
           try {
             Thread.sleep(5000);
           } catch (InterruptedException ex) {
@@ -206,7 +209,7 @@ public class VKSocial extends AbstractSocial {
       }
     } catch (ClientException | ApiException e) {
       if (Settings.IMP.MAIN.DEBUG) {
-        e.printStackTrace(); // printStackTrace is necessary there
+        LOGGER.error("Failed to send VK message", e);
       }
     }
   }
@@ -243,7 +246,7 @@ public class VKSocial extends AbstractSocial {
             .sendMessageEventAnswer(this.actor, eventId, userId, peerId)
             .execute();
       } catch (ClientException | ApiException e) {
-        e.printStackTrace(); // printStackTrace is necessary there
+        LOGGER.error("Failed to send VK event answer", e);
       }
 
       if (payload.has("button")) {
