@@ -37,8 +37,12 @@ import net.elytrium.limboauth.socialaddon.Settings;
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
 import org.apache.commons.io.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GeoIp {
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(GeoIp.class);
 
   private final DatabaseReader reader;
   private final boolean cityEnabled;
@@ -100,7 +104,7 @@ public class GeoIp {
 
       return Placeholders.replace(Settings.IMP.MAIN.GEOIP.FORMAT, city, country, leastSpecificSubdivision, mostSpecificSubdivision);
     } catch (IOException | GeoIp2Exception e) {
-      e.printStackTrace(); // printStackTrace is necessary there
+      LOGGER.error("Failed to look up GeoIP data", e);
       return Settings.IMP.MAIN.GEOIP.DEFAULT_VALUE;
     }
   }
